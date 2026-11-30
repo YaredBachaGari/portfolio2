@@ -1,0 +1,202 @@
+<!doctype html>
+<!--
+  Source for public/ResumeYared.pdf. Content mirrors src/data/portfolio.ts —
+  if you change a fact on the site, change it here too, then rebuild:
+
+    npm run resume
+
+  (prints this page to public/ResumeYared.pdf with headless Chrome/Edge)
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Yared Gari — Résumé</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=block" rel="stylesheet" />
+<style>
+  @page { size: Letter; margin: 0.42in 0.5in 0.4in; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Source Sans 3", "Source Sans Pro", "Segoe UI", Arial, sans-serif;
+    font-size: 9.3pt;
+    line-height: 1.28;
+    color: #111;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  a { color: inherit; text-decoration: none; }
+
+  header { text-align: center; margin-bottom: 11pt; }
+  h1 { font-size: 21pt; font-weight: 700; letter-spacing: 0.2pt; line-height: 1.1; }
+  .tagline { font-size: 10.5pt; margin-top: 2pt; }
+  .contact { display: flex; flex-wrap: wrap; justify-content: center; gap: 2pt 13pt; margin-top: 5pt; font-size: 9.6pt; }
+  .contact span, .contact a { display: inline-flex; align-items: center; gap: 4pt; }
+  .contact svg { width: 9pt; height: 9pt; flex: none; }
+
+  .cols { display: grid; grid-template-columns: 1.08fr 1fr; gap: 18pt; }
+
+  h2 {
+    font-size: 11pt; font-weight: 700; letter-spacing: 0.3pt;
+    border-bottom: 1.4pt solid #111; padding-bottom: 1.5pt; margin: 8pt 0 4pt;
+  }
+  section:first-child h2 { margin-top: 0; }
+
+  p { text-align: justify; }
+
+  .entry { margin-bottom: 6pt; break-inside: avoid; }
+  .entry .role { font-weight: 700; }
+  .entry .role i { font-weight: 400; }
+  .meta { font-size: 9.2pt; color: #222; }
+  ul { padding-left: 10pt; margin-top: 1.5pt; }
+  li { margin-bottom: 1pt; }
+
+  .skills .group { margin-bottom: 4pt; }
+  .skills .items { font-weight: 600; }
+  .skills .label { font-size: 9.2pt; color: #333; }
+
+  .list-entry { margin-bottom: 3.5pt; }
+  .list-entry b { font-weight: 700; }
+  .list-entry i { color: #222; }
+  .pub a { text-decoration: underline; text-decoration-color: #999; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Yared Gari</h1>
+  <div class="tagline">Hydraulic engineer turned AI builder · Helping Seattle small businesses put AI to work</div>
+  <div class="contact">
+    <a href="mailto:yaredbacha@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>yaredbacha@gmail.com</a>
+    <a href="tel:2066410154"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>206-641-0154</a>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Seattle, WA</span>
+    <a href="https://www.linkedin.com/in/yared-gari-472620111/"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg>LinkedIn</a>
+    <a href="https://github.com/YaredBachaGari"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>GitHub</a>
+    <a href="https://portfolioai-ivory.vercel.app/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 17L17 7M8 7h9v9"/></svg>Portfolio</a>
+  </div>
+</header>
+
+<div class="cols">
+  <!-- Left column -->
+  <div>
+    <section>
+      <h2>Summary</h2>
+      <p>
+        Full-stack engineer and former university instructor with 15+ years across civil engineering,
+        research and software, including 7 years teaching university engineering courses. I design agentic
+        systems, LLM pipelines and automation for the industries I know from the inside — water, permitting
+        and compliance — and help Seattle small businesses use ChatGPT and simple automations.
+      </p>
+    </section>
+
+    <section>
+      <h2>Professional Experience</h2>
+
+      <div class="entry">
+        <div class="role">Founder &amp; AI Engineer, <i>Independent</i></div>
+        <div class="meta">2024 – Present | Seattle, WA</div>
+        <ul>
+          <li>Designing and shipping agentic platforms and vertical AI products end to end: PRDs, rules schemas, orchestration, UI and operations.</li>
+          <li>Products include YACC (multi-agent command center), Permit-Ready AI (ADU feasibility rules engine) and PermitFlow AI (stormwater compliance).</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="role">Software Engineer, <i>McKinsey &amp; Company</i></div>
+        <div class="meta">2022 – 2025 | Atlanta, US</div>
+        <ul>
+          <li>Built the McKinsey Quarterly digital edition and McKinsey Insight store, which added 5k+ new users in the first month.</li>
+          <li>Ran A/B experiments with Adobe Analytics to optimize McKinsey.com, lifting user acquisition by more than 20%.</li>
+          <li>Wrote unit and integration test suites that sharply cut production issues.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="role">Software Engineer, <i>Axious Solutions</i></div>
+        <div class="meta">2021 – 2022 | Washington, DC</div>
+        <ul>
+          <li>Documented new features (20% faster onboarding) and helped resolve production issues (25% fewer critical incidents).</li>
+          <li>Fixed performance bottlenecks for a 15% speed gain.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="role">Visiting Researcher, <i>UW–Madison &amp; University of Calgary</i></div>
+        <div class="meta">2019 – 2020 | Madison, US · Calgary, CA</div>
+        <ul>
+          <li>Researched equitable water management in the Nile basin and published the findings in an international journal.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="role">Instructor, <i>Bahir Dar Institute of Technology</i></div>
+        <div class="meta">2013 – 2020 | Bahir Dar, Ethiopia</div>
+        <ul>
+          <li>Taught open-channel hydraulics, Hydraulics I &amp; II and hydraulic structures.</li>
+          <li>Published two journal articles and supervised five cohorts of undergraduate research projects.</li>
+        </ul>
+      </div>
+
+      <div class="entry">
+        <div class="role">Office Engineer, <i>Amhara Water Works Construction Enterprise</i></div>
+        <div class="meta">2009 – 2012 | Ethiopia</div>
+        <ul>
+          <li>Prepared construction action plans for 20+ projects, bills of quantity and payment certificates, plus weekly progress and cost-benefit evaluations.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <!-- Right column -->
+  <div>
+    <section class="skills">
+      <h2>Skills</h2>
+      <div class="group">
+        <div class="items">OpenAI / ChatGPT, Claude, Gemini, multi-agent orchestration, n8n automation, Ollama · local LLMs, prompt &amp; workflow design, YAML rules engines, human-in-the-loop</div>
+        <div class="label">AI &amp; Agents</div>
+      </div>
+      <div class="group">
+        <div class="items">Next.js, React, React Native, TypeScript, JavaScript, Node.js, Express, Python, Java, PostgreSQL, MySQL, MongoDB, GraphQL, REST APIs, Docker, AWS, Jest, Tailwind, Three.js, Git · GitHub</div>
+        <div class="label">Full-stack</div>
+      </div>
+      <div class="group">
+        <div class="items">Hydraulic &amp; water resources engineering, stormwater compliance, permitting &amp; zoning (WA HB 1110 / HB 1337), GIS data checks, cost estimating, data analytics</div>
+        <div class="label">Domain</div>
+      </div>
+      <div class="group">
+        <div class="items">University teaching (7 yrs), workshop &amp; curriculum design, supervising undergraduate research (5 cohorts), explaining technical ideas to non-technical audiences, cross-cultural communication, teamwork, problem solving</div>
+        <div class="label">Soft skills</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Certificates</h2>
+      <div class="list-entry"><b>AWS Certified Cloud Practitioner</b> · <i>AWS, 2022</i></div>
+      <div class="list-entry"><b>React Nanodegree</b> · <i>Udacity, 2023</i></div>
+      <div class="list-entry"><b>Google Data Analytics Certificate</b> · <i>Google · Coursera, 2021</i></div>
+      <div class="list-entry"><b>JavaScript Developer</b> · <i>W3Schools</i></div>
+      <div class="list-entry"><b>Agile Scrum Mastery</b> · <i>Udemy, 2022</i></div>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <div class="list-entry"><b>Certified Full-Stack Developer</b><br /><i>Multiverse Bootcamp (15 months)</i> · 2022</div>
+      <div class="list-entry"><b>Java Full-Stack Developer</b><br /><i>Atlanta Technical College · Generation USA</i> · 2021</div>
+      <div class="list-entry"><b>M.Sc. Hydraulic Engineering</b><br /><i>Bahir Dar Institute of Technology</i> · 2011 – 2012</div>
+      <div class="list-entry"><b>B.Sc. Water Resource Engineering</b><br /><i>Bahir Dar University</i> · 2005 – 2009</div>
+    </section>
+
+    <section>
+      <h2>Publications</h2>
+      <div class="list-entry pub">
+        <a href="https://www.mdpi.com/2073-4441/12/9/2499">Quantifying the United Nations’ Watercourse Convention Indicators to Inform Equitable Transboundary River Sharing: Application to the Nile River Basin</a><br />
+        <i>Water (MDPI), 2020</i>
+      </div>
+      <div class="list-entry pub">
+        <a href="https://www.mdpi.com/2073-4441/15/24/4312">Developing an Approach for Equitable and Reasonable Utilization of International Rivers: The Nile River</a><br />
+        <i>Water (MDPI), 2023</i>
+      </div>
+    </section>
+  </div>
+</div>
+</body>
+</html>
