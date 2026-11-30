@@ -1,0 +1,12 @@
+"use client";
+
+import { MotionConfig } from "framer-motion";
+
+/** Honours the OS "reduce motion" setting for every framer-motion animation. */
+export default function MotionProvider({ children }: { children: React.ReactNode }) {
+  return (
+    <MotionConfig reducedMotion="user" transition={{ ease: [0.22, 1, 0.36, 1] }}>
+      {children}
+    </MotionConfig>
+  );
+}
