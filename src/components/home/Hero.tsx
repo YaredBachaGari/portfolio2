@@ -1,10 +1,11 @@
 "use client";
 
 import { Fragment } from "react";
+import Link from "next/link";
 import { motion, type Variants } from "framer-motion";
 import HeroVisual from "@/components/hero/HeroVisual";
 import CountUp from "@/components/CountUp";
-import { ArrowUpRight, Download } from "@/components/icons";
+import { ArrowRight, ArrowUpRight, Download } from "@/components/icons";
 import { btn, nudge } from "@/lib/ui";
 import { featured, profile, stats } from "@/data/portfolio";
 
@@ -42,13 +43,13 @@ export default function Hero() {
           animate="show"
           className="dots flex min-h-[520px] min-w-0 flex-col justify-between gap-10 rounded-[32px] bg-ink p-[clamp(28px,5vw,64px)] text-alice lg:min-h-[560px] lg:flex-[2_1_0%]"
         >
-          <motion.p
-            variants={rise}
-            className="inline-flex items-center gap-2.5 self-start rounded-full bg-alice/[0.08] px-4 py-2 font-mono text-[11px] tracking-[0.08em] sm:text-xs"
-          >
-            <span className="size-2 shrink-0 animate-pulse-dot rounded-full bg-coral" aria-hidden="true" />
-            OPEN TO AI ROLES &amp; BUILDS · SEATTLE, WA
-          </motion.p>
+          <motion.div variants={rise} className="flex flex-col items-start gap-3">
+            <p className="inline-flex items-center gap-2.5 rounded-full bg-alice/[0.08] px-4 py-2 font-mono text-[11px] uppercase tracking-[0.08em] sm:text-xs">
+              <span className="size-2 shrink-0 animate-pulse-dot rounded-full bg-coral" aria-hidden="true" />
+              Helping Seattle small businesses put AI to work
+            </p>
+            <p className="pl-1 text-sm text-fog sm:text-[15px]">Engineer, builder and former university instructor.</p>
+          </motion.div>
 
           <div className="flex flex-col gap-6">
             <h1 className="font-display text-[clamp(36px,5.4vw,76px)] font-semibold leading-[1.04] tracking-[-0.04em]">
@@ -73,6 +74,10 @@ export default function Hero() {
               See my AI work
               <ArrowUpRight className={nudge} />
             </a>
+            <Link href="/contact?topic=small-business" className={btn.outlineLight}>
+              Book a free AI session
+              <ArrowRight className={nudge} />
+            </Link>
             <a href={profile.resume} target="_blank" rel="noopener noreferrer" className={btn.outlineLight}>
               <Download />
               Résumé

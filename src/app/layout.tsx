@@ -28,16 +28,16 @@ const jetbrains = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Yared Gari — Hydraulic engineer turned AI builder",
+    default: "Yared Gari — AI builder helping Seattle small businesses",
     template: "%s · Yared Gari",
   },
   description:
-    "Full-stack engineer designing agentic systems, LLM pipelines and automation for water, permitting and compliance.",
+    "Engineer and former university instructor helping Seattle small businesses use ChatGPT and simple automations. Builder of Permit-Ready AI, RealtorFarm and more.",
   authors: [{ name: "Yared Gari" }],
   openGraph: {
-    title: "Yared Gari — Hydraulic engineer turned AI builder",
+    title: "Yared Gari — AI builder helping Seattle small businesses",
     description:
-      "Agents, rules engines & automation for real industries. Full-stack engineer based in Seattle, WA.",
+      "Engineer and former university instructor helping Seattle small businesses use ChatGPT and simple automations. Builder of Permit-Ready AI, RealtorFarm and more.",
     type: "website",
   },
 };
