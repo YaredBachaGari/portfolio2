@@ -94,3 +94,33 @@ export const Doc = (p: IconProps) => (
     <path d="M14 3v6h6M8 13h8M8 17h5" />
   </Svg>
 );
+export const Reply = (p: IconProps) => (
+  <Svg strokeWidth={1.8} {...p}>
+    <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" />
+    <path d="M9 10h6M9 14h4" />
+  </Svg>
+);
+export const Inventory = (p: IconProps) => (
+  <Svg strokeWidth={1.8} {...p}>
+    <path d="M21 8l-9-5-9 5v8l9 5 9-5z" />
+    <path d="M3 8l9 5 9-5M12 13v8" />
+  </Svg>
+);
+export const Megaphone = (p: IconProps) => (
+  <Svg strokeWidth={1.8} {...p}>
+    <path d="M3 10v4a1 1 0 0 0 1 1h3l6 4V5L7 9H4a1 1 0 0 0-1 1z" />
+    <path d="M17 9a4 4 0 0 1 0 6M8 15l1 5" />
+  </Svg>
+);
+export const Records = (p: IconProps) => (
+  <Svg strokeWidth={1.8} {...p}>
+    <path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+    <path d="M8 13h8" />
+  </Svg>
+);
+export const Shield = (p: IconProps) => (
+  <Svg strokeWidth={1.8} {...p}>
+    <path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z" />
+    <path d="M9 12l2 2 4-4" />
+  </Svg>
+);

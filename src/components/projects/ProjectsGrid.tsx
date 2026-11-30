@@ -4,6 +4,7 @@ import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import { useState } from "react";
 import FilterTabs from "@/components/FilterTabs";
+import OutcomeLines from "@/components/OutcomeLines";
 import { Reveal } from "@/components/Reveal";
 import { GitHub } from "@/components/icons";
 import { nudge } from "@/lib/ui";
@@ -97,6 +98,7 @@ export default function ProjectsGrid({ projects }: { projects: Project[] }) {
 
                   <div className="flex flex-1 flex-col gap-3 px-6 pb-7 pt-6">
                     <h2 className="font-display text-[22px] font-semibold leading-[1.15] tracking-[-0.02em]">{p.name}</h2>
+                    <OutcomeLines outcome={p.outcome} />
                     <p className="flex-1 text-[15px] text-slate">{p.desc}</p>
                     <ul className="flex flex-wrap gap-1.5" aria-label="Tech">
                       {p.tags.map((t) => (

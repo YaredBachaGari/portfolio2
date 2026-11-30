@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import ContactForm from "@/components/contact/ContactForm";
+import ContactFormFromQuery from "@/components/contact/ContactFormFromQuery";
 import { Reveal, RevealItem } from "@/components/Reveal";
 import { Bundle, Mail, Phone, Pin } from "@/components/icons";
 import { profile, socials } from "@/data/portfolio";
 
 export const metadata: Metadata = {
   title: "Contact",
-  description: "Get in touch with Yared Gari about AI agents, automation, full-stack products or full-time roles.",
+  description:
+    "Get in touch with Yared Gari about free AI help for Seattle-area small businesses, AI agents, automation or full-stack products.",
 };
 
 export default function ContactPage() {
@@ -17,6 +20,7 @@ export default function ContactPage() {
         <h1 className="h-page">
           I’d love to <span className="text-coral-text">hear from you.</span>
         </h1>
+        <p className="max-w-[640px] text-lg text-slate">Free sessions for independently owned Seattle-area businesses.</p>
       </Reveal>
 
       <div className="flex flex-col gap-4 lg:flex-row lg:items-stretch">
@@ -83,7 +87,10 @@ export default function ContactPage() {
 
         {/* Form column */}
         <Reveal delay={0.15} className="flex min-w-0 flex-col rounded-[32px] bg-white p-[clamp(24px,4vw,48px)] lg:flex-[1.4_1_0%]">
-          <ContactForm />
+          {/* Static HTML ships the default form; the browser swaps in the ?topic= preselection. */}
+          <Suspense fallback={<ContactForm />}>
+            <ContactFormFromQuery />
+          </Suspense>
         </Reveal>
       </div>
 

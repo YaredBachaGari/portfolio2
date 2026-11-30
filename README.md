@@ -17,6 +17,8 @@ npm run build   # production build (all routes prerender as static)
 | `src/components/hero/HeroScene.tsx` | The 3D "AI turbine" scene: data flows through a pipe, an AI-hub turbine refines it and powers orbiting businesses (plain three.js). Press & hold to boost. |
 | `src/components/hero/HeroVisual.tsx` | Hero card around the scene: industry list, live event log, visibility/reduced-motion handling. |
 | `public/` | Résumé PDF, certificate, project and research images (from the previous portfolio). |
+| `resume/resume.html` | Source for `public/ResumeYared.pdf`. Edit it alongside `src/data/portfolio.ts`, then run `npm run resume` (needs Chrome or Edge). |
+| `src/data/smallBusiness.ts` | Content for the "AI help for small businesses" section. Case studies and testimonials stay hidden until filled in. |
 | `design/` | The original redesign file, for reference. |
 
 ## Notes

@@ -57,7 +57,7 @@ export default function Nav() {
           </Link>
 
           {/* Desktop links */}
-          <ul className="hidden items-center gap-1 text-sm font-semibold sm:flex">
+          <ul className="hidden items-center gap-1 text-sm font-semibold md:flex">
             {navLinks.map((l) => {
               const active = isActive(l.href);
               return (
@@ -65,7 +65,7 @@ export default function Nav() {
                   <Link
                     href={l.href}
                     aria-current={active ? "page" : undefined}
-                    className={`relative inline-flex min-h-11 items-center rounded-full px-[18px] py-3 transition-colors duration-200 ${
+                    className={`relative inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-[18px] py-3 transition-colors duration-200 ${
                       active ? "text-ink" : "text-mist hover:bg-white/10 hover:text-white"
                     }`}
                   >
@@ -86,7 +86,7 @@ export default function Nav() {
           {/* Mobile toggle */}
           <button
             type="button"
-            className="relative inline-flex size-11 items-center justify-center rounded-full text-alice hover:bg-white/10 sm:hidden"
+            className="relative inline-flex size-11 items-center justify-center rounded-full text-alice hover:bg-white/10 md:hidden"
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? "Close menu" : "Open menu"}
@@ -115,7 +115,7 @@ export default function Nav() {
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              className="overflow-hidden sm:hidden"
+              className="overflow-hidden md:hidden"
             >
               <div className="flex flex-col gap-1 pb-2 pr-4 pt-3">
                 {navLinks.map((l, i) => {

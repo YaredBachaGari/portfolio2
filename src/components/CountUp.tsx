@@ -22,9 +22,13 @@ export default function CountUp({ to, duration = 1.6 }: { to: number; duration?:
 
   return (
     <span ref={ref} className="tabular-nums">
-      {/* Real value for assistive tech and no-JS; animated digits are visual only. */}
+      {/*
+        Real value for assistive tech, crawlers and copy/paste. The animated digits are
+        drawn with CSS `content` so they never appear in the page text — otherwise
+        scrapers read "20" + "0" as "200".
+      */}
       <span className="sr-only">{to}</span>
-      <span aria-hidden="true">{reduce ? to : value}</span>
+      <span aria-hidden="true" data-value={reduce ? to : value} className="before:content-[attr(data-value)]" />
     </span>
   );
 }

@@ -1,6 +1,8 @@
 import Link from "next/link";
 import Hero from "@/components/home/Hero";
 import SkillsTabs from "@/components/home/SkillsTabs";
+import SmallBusiness from "@/components/home/SmallBusiness";
+import OutcomeLines from "@/components/OutcomeLines";
 import Marquee from "@/components/Marquee";
 import SectionHeading from "@/components/SectionHeading";
 import { Reveal, RevealItem } from "@/components/Reveal";
@@ -22,6 +24,9 @@ export default function Home() {
       <Hero />
       <Marquee items={ticker} />
 
+      {/* ── AI help for small businesses (content: src/data/smallBusiness.ts) ── */}
+      <SmallBusiness eyebrow="(01) For small businesses" />
+
       {/* ── About ── */}
       <section
         id="about"
@@ -29,7 +34,7 @@ export default function Home() {
         className="mx-auto flex max-w-[1240px] flex-col gap-10 px-4 pb-8 pt-20 sm:px-5 md:flex-row md:gap-14 md:pt-28"
       >
         <SectionHeading
-          eyebrow="(01) About me"
+          eyebrow="(02) About me"
           title={<span id="about-title">From the Nile to neural nets.</span>}
           className="md:flex-[1_1_0%] [&_h2]:text-[clamp(30px,3.4vw,44px)]"
         />
@@ -49,6 +54,21 @@ export default function Home() {
             code, and automation pipelines — where domain expertise decides whether the output can be
             trusted.
           </RevealItem>
+          <RevealItem className="flex flex-col gap-3 rounded-[28px] bg-white p-6 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+            <div className="flex flex-col gap-1.5">
+              <span className="font-mono text-xs uppercase tracking-[0.08em] text-coral-deep">Teaching &amp; workshops</span>
+              <p className="text-[16px] text-ink">
+                Seven years of teaching university engineering courses now shapes the free, plain-language AI
+                workshops I offer small business owners.
+              </p>
+            </div>
+            <a
+              href="#workshops"
+              className="group inline-flex min-h-11 shrink-0 items-center gap-2 font-bold text-coral-deep transition-colors hover:text-ink"
+            >
+              See workshops <ArrowRight size={16} className={nudge} />
+            </a>
+          </RevealItem>
         </Reveal>
       </section>
 
@@ -60,7 +80,7 @@ export default function Home() {
       >
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionHeading
-            eyebrow="(02) AI work"
+            eyebrow="(03) AI work"
             title={<span id="ai-title">Agents, rules engines &amp; automation for real industries.</span>}
             className="max-w-[760px]"
           />
@@ -71,7 +91,38 @@ export default function Home() {
           </Reveal>
         </div>
 
-        {/* Featured YACC */}
+        {/* AI grid */}
+        <Reveal stagger={0.08} className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          {aiProjects.map((p, i) => (
+            <RevealItem
+              as="article"
+              key={p.name}
+              className={`lift flex min-h-[320px] flex-col gap-5 rounded-[28px] p-7 ${cardTones[i % 2]}`}
+            >
+              <div className="flex items-start justify-between gap-3">
+                <span className="font-display text-[44px] font-semibold leading-none tracking-[-0.04em] text-coral-text" aria-hidden="true">
+                  0{i + 1}
+                </span>
+                <span className="text-right font-mono text-xs uppercase tracking-[0.06em]">{p.kind}</span>
+              </div>
+              <div className="flex flex-1 flex-col gap-2.5">
+                <h3 className="font-display text-2xl font-semibold leading-[1.1] tracking-[-0.02em]">{p.name}</h3>
+                <span className="text-[13px] font-bold tracking-[0.02em]">{p.role}</span>
+                <OutcomeLines outcome={p.outcome} />
+                <p className="text-[15px] text-ink-soft">{p.desc}</p>
+              </div>
+              <ul className="flex flex-wrap gap-1.5" aria-label="Tech">
+                {p.tags.map((t) => (
+                  <li key={t} className="rounded-full bg-blush px-3 py-1 font-mono text-xs">
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            </RevealItem>
+          ))}
+        </Reveal>
+
+        {/* Featured YACC (shown after the outcome-led product cards) */}
         <Reveal as="article" className="lift flex flex-col gap-10 rounded-[32px] bg-ink p-[clamp(24px,4vw,48px)] text-alice lg:flex-row">
           <div className="flex min-w-0 flex-col gap-5 lg:flex-[1.15_1_0%]">
             <ul className="flex flex-wrap gap-2 font-mono text-xs uppercase" aria-label="Tags">
@@ -87,6 +138,7 @@ export default function Home() {
             <h3 className="font-display text-[clamp(26px,3vw,40px)] font-semibold leading-[1.08] tracking-[-0.03em]">
               {featured.name}
             </h3>
+            <OutcomeLines outcome={featured.outcome} tone="dark" />
             <p className="text-[17px] text-fog">{featured.desc}</p>
             <ul className="grid gap-2.5 text-[15px] sm:grid-cols-2">
               {featured.bullets.map((b) => (
@@ -141,50 +193,20 @@ export default function Home() {
             </div>
           </div>
         </Reveal>
-
-        {/* AI grid */}
-        <Reveal stagger={0.08} className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {aiProjects.map((p, i) => (
-            <RevealItem
-              as="article"
-              key={p.name}
-              className={`lift flex min-h-[320px] flex-col gap-5 rounded-[28px] p-7 ${cardTones[i % 2]}`}
-            >
-              <div className="flex items-start justify-between gap-3">
-                <span className="font-display text-[44px] font-semibold leading-none tracking-[-0.04em] text-coral-text" aria-hidden="true">
-                  0{i + 2}
-                </span>
-                <span className="text-right font-mono text-xs uppercase tracking-[0.06em]">{p.kind}</span>
-              </div>
-              <div className="flex flex-1 flex-col gap-2.5">
-                <h3 className="font-display text-2xl font-semibold leading-[1.1] tracking-[-0.02em]">{p.name}</h3>
-                <span className="text-[13px] font-bold tracking-[0.02em]">{p.role}</span>
-                <p className="text-[15px] text-ink-soft">{p.desc}</p>
-              </div>
-              <ul className="flex flex-wrap gap-1.5" aria-label="Tech">
-                {p.tags.map((t) => (
-                  <li key={t} className="rounded-full bg-blush px-3 py-1 font-mono text-xs">
-                    {t}
-                  </li>
-                ))}
-              </ul>
-            </RevealItem>
-          ))}
-        </Reveal>
       </section>
 
       {/* ── Skills ── */}
       <section id="skills" aria-label="Skills" className="mx-auto flex max-w-[1240px] flex-col gap-8 px-4 pb-8 pt-20 sm:px-5 md:pt-24">
         <SkillsTabs
           heading={
-            <SectionHeading eyebrow="(03) Skills" title="Layers most engineers don’t combine." className="max-w-[680px]" />
+            <SectionHeading eyebrow="(04) Skills" title="Layers most engineers don’t combine." className="max-w-[680px]" />
           }
         />
       </section>
 
       {/* ── Experience ── */}
       <section id="experience" aria-labelledby="exp-title" className="mx-auto flex max-w-[1240px] flex-col gap-8 px-4 pb-8 pt-20 sm:px-5 md:pt-24">
-        <SectionHeading eyebrow="(04) Experience" title={<span id="exp-title">17 years of building things.</span>} />
+        <SectionHeading eyebrow="(05) Experience" title={<span id="exp-title">15 years of building things.</span>} />
         <Reveal as="ol" stagger={0.07} className="border-t-[1.5px] border-ink">
           {jobs.map((j) => (
             <RevealItem
@@ -197,7 +219,10 @@ export default function Home() {
                 <h3 className="font-display text-xl font-semibold tracking-[-0.02em] sm:text-[22px]">{j.title}</h3>
                 <span className="text-[15px] font-bold">{j.org}</span>
               </div>
-              <p className="text-[15px] text-slate">{j.desc}</p>
+              <div className="flex flex-col gap-2 text-[15px] text-slate">
+                <p>{j.desc}</p>
+                {j.highlight?.confirmed && <p className="font-semibold text-ink">{j.highlight.text}</p>}
+              </div>
             </RevealItem>
           ))}
         </Reveal>
@@ -206,7 +231,7 @@ export default function Home() {
       {/* ── Education ── */}
       <section id="education" aria-labelledby="edu-title" className="mx-auto flex max-w-[1240px] flex-col gap-8 px-4 pb-8 pt-20 sm:px-5 md:pt-24">
         <div className="flex flex-wrap items-end justify-between gap-6">
-          <SectionHeading eyebrow="(05) Education" title={<span id="edu-title">Degrees &amp; bootcamps.</span>} />
+          <SectionHeading eyebrow="(06) Education" title={<span id="edu-title">Degrees &amp; bootcamps.</span>} />
           <Reveal delay={0.1}>
             <Link href="/certificates" className="group inline-flex min-h-11 items-center gap-2 font-bold text-coral-deep transition-colors hover:text-ink">
               See all certificates <ArrowRight size={16} className={nudge} />

@@ -7,7 +7,8 @@ import { ArrowRight, Check } from "@/components/icons";
 import { nudge } from "@/lib/ui";
 import { profile } from "@/data/portfolio";
 
-const TOPICS = [
+export const TOPICS = [
+  ["small-business", "Small business AI help"],
   ["agents", "AI agent build"],
   ["auto", "Automation"],
   ["web", "Full-stack product"],
@@ -21,8 +22,10 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 const field =
   "min-h-[52px] w-full rounded-2xl border-[1.5px] border-ink/20 bg-paper px-[18px] text-base text-ink transition-[border-color,box-shadow] duration-200 placeholder:text-slate/70 focus:border-ink focus:shadow-[0_0_0_4px_rgba(236,89,64,0.35)] focus:outline-none aria-[invalid=true]:border-coral-deep";
 
-export default function ContactForm() {
-  const [picked, setPicked] = useState<Record<string, boolean>>({ agents: true });
+export type TopicId = (typeof TOPICS)[number][0];
+
+export default function ContactForm({ initialTopic = "agents" }: { initialTopic?: TopicId }) {
+  const [picked, setPicked] = useState<Record<string, boolean>>({ [initialTopic]: true });
   const [errors, setErrors] = useState<Errors>({});
   const [sent, setSent] = useState(false);
   const formRef = useRef<HTMLFormElement>(null);
